@@ -96,6 +96,7 @@ Notes related to the numerology above
 - Eigen implementation is ~30% faster than our slowest, most naive version, but 9x slower than our best versions
 - Optimizations that produced our fastest versions had no effect on Eigen
 - It's good if don't want to work at optimization
+  - Could be better on more complex calculations; for our simple case in the best versions the compiler completely unrolls the loop
 
 Sample code:
 
