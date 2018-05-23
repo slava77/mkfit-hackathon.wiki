@@ -86,3 +86,42 @@ N 7168 (64)
 ### May 23, afternoon
 Notes related to the numerology above
 - https://docs.nvidia.com/cuda/pascal-tuning-guide/index.html#l1-cache __On Pascal the data access unit is 32B regardless of whether global loads are cached in L1.__
+
+## Eigen Results
+
+- Use of Eigen in CUDA code is (still) incomplete
+  - CUDA 9 requires a development version of Eigen
+  - The most straightforward 6x6 matrix multiplication `c[i] = a[i]*b[i]` would not compile
+- Eigen implementation is ~30% slower than our slowest, most naive triply-nested loop, orders of magnitude slower than our best versions
+- Optimizations that produced our fastest versions had no effect on Eigen
+
+Sample code:
+
+```c++
+__global__ void eigen_reg_c_mult_kn(const Matrix66* a, const Matrix66* b, Matrix66* c, const int N)
+{
+  for (int n = threadIdx.x + blockIdx.x * blockDim.x;
+       n < N;
+       n += blockDim.x * gridDim.x) {
+
+    Matrix66 c_reg;
+    c_reg = a[n] * b[n];
+    c[n] = c_reg;
+  }
+}
+```
+
+```
+==3185== Profiling result:
+            Type  Time(%)      Time     Calls       Avg       Min       Max  Name
+ GPU activities:   19.29%  113.52ms      1000  113.52us  110.82us  119.97us  eigen_reg_c_mult_kn(Eigen::Matrix<float, int=6, int=6, int=0, int=6, int=6> const *, Eigen::Matrix<float, int=6, int=6, int=0, int=6, int=6> const *, Eigen::Matrix<float, int=6, int=6, int=0, int=6, int=6>*, int)
+                   19.21%  113.04ms      1000  113.04us  110.47us  116.71us  eigen_reg_mult_kn(Eigen::Matrix<float, int=6, int=6, int=0, int=6, int=6> const *, Eigen::Matrix<float, int=6, int=6, int=0, int=6, int=6> const *, Eigen::Matrix<float, int=6, int=6, int=0, int=6, int=6>*, int)
+                   14.47%  85.178ms      1000  85.177us  84.481us  89.056us  void naive_mult_kn<GPlex<Matriplex::Matriplex<float, int=6, int=6, int=8>>, GPlex<Matriplex::Matriplex<float, int=6, int=6, int=8>>, GPlex<Matriplex::Matriplex<float, int=6, int=6, int=8>>>(float, int=6, int=6, int)
+                   14.45%  85.036ms      1000  85.035us  84.513us  87.777us  raw_naive_mult_kn(float const *, float const *, float*, int)
+                    7.43%  43.759ms      1000  43.759us  43.200us  48.801us  raw_reg_c_mult_kn(float const *, float const *, float*, int)
+                    7.28%  42.854ms      1000  42.853us  42.337us  48.033us  void reg_c_mult_kn<GPlex<Matriplex::Matriplex<float, int=6, int=6, int=8>>, GPlex<Matriplex::Matriplex<float, int=6, int=6, int=8>>, GPlex<Matriplex::Matriplex<float, int=6, int=6, int=8>>>(float, int=6, int=6, int)
+                    6.42%  37.769ms      1000  37.769us  37.185us  39.585us  void shared_mult_kn<GPlex<Matriplex::Matriplex<float, int=6, int=6, int=8>>, GPlex<Matriplex::Matriplex<float, int=6, int=6, int=8>>, GPlex<Matriplex::Matriplex<float, int=6, int=6, int=8>>>(float, int=6, int=6, int)
+                    4.85%  28.567ms      1000  28.567us  28.416us  35.777us  raw_shared_mult_kn(float const *, float const *, float*, int)
+                    2.44%  14.365ms      1000  14.365us  13.952us  21.728us  void reg_mult_kn<GPlex<Matriplex::Matriplex<float, int=6, int=6, int=8>>, GPlex<Matriplex::Matriplex<float, int=6, int=6, int=8>>, GPlex<Matriplex::Matriplex<float, int=6, int=6, int=8>>>(float, int=6, int=6, int)
+                    1.45%  8.5258ms      1000  8.5250us  8.3520us  14.912us  raw_reg_mult_kn(float const *, float const *, float*, int)
+```
