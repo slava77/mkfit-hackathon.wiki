@@ -52,7 +52,8 @@ Some extracted numbers with numerology
 N 7168 (64)
 .. 1032192 bytes in 1 matrix
 1.8142ms         1  1.8142ms  1.8142ms  1.8142ms  raw_reg_c_mult_loop_kn(float const *, float const *, float*, int)
-428.68ms  1.8094ms            (112 1 1)        (64 1 1)        96        0B        0B         -           -           -           -  Tesla P100-SXM2         1         7  raw_reg_c_mult_loop_kn(float const *, float const *, float*, int) [208]
+428.68ms  1.8094ms            (112 1 1)        (64 1 1)        96        0B        0B
+         -           -           -           -  Tesla P100-SXM2         1         7  
             flop_count_sp   Floating Point Operations(Single Precision)  3,096,576,000
 .. 1.7 TFLOPS; vs 9.5 specs (same percentage -> OK)
         flop_sp_efficiency                  FLOP Efficiency(Peak Single)      17.72%
