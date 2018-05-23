@@ -128,7 +128,8 @@ shared_store_transactions                     Shared Store Transactions         
  local_store_transactions                      Local Store Transactions           0           0           0
          gld_transactions                      Global Load Transactions    84224000    84224000    84224000   
 .. 84224000 = 1000* 7168* 11.75 -> 11.75 loads per 72 floats => 24 usable bytes per load                    
-         gst_transactions                     Global Store Transactions    36288000    36288000    36288000                             
+         gst_transactions                     Global Store Transactions    36288000    36288000    36288000
+.. 36288000 = 1000* 7168* 5.0625 -> 5.0625 stores per 36 floats => 28.44 usable bytes per store                   
            gld_throughput                        Global Load Throughput  1861.8GB/s  1861.8GB/s  1861.8GB/s
            gst_throughput                       Global Store Throughput  802.14GB/s  802.14GB/s  802.14GB/s             
      l2_read_transactions                          L2 Read Transactions       25392       25392       25392      
