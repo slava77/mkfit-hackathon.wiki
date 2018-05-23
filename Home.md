@@ -86,6 +86,7 @@ N 7168 (64)
 ### May 23, afternoon
 Notes related to the numerology above
 - https://docs.nvidia.com/cuda/pascal-tuning-guide/index.html#l1-cache __On Pascal the data access unit is 32B regardless of whether global loads are cached in L1.__
+- after moving to CUDA 9.2, the numerology is now consistent between expected and reported bandwidth. It looks like we reached the roofline here.
 
 ## Eigen Results
 
