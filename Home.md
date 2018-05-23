@@ -11,6 +11,7 @@ nvprof --events warps_launched,local_load --metrics ipc,ipc_instance,inst_execut
 
 ```
 
+### May 23, morning
 Sample code
 
 ```c++
@@ -82,5 +83,6 @@ N 7168 (64)
              warps_launched         224         224         224         224
 ```
 
+### May 23, afternoon
 Notes related to the numerology above
 - https://docs.nvidia.com/cuda/pascal-tuning-guide/index.html#l1-cache __On Pascal the data access unit is 32B regardless of whether global loads are cached in L1.__
