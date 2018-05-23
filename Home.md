@@ -81,3 +81,6 @@ N 7168 (64)
               inst_per_warp                     Instructions per warp  7.7901e+05
              warps_launched         224         224         224         224
 ```
+
+Notes related to the numerology above
+- https://docs.nvidia.com/cuda/pascal-tuning-guide/index.html#l1-cache __On Pascal the data access unit is 32B regardless of whether global loads are cached in L1.__
