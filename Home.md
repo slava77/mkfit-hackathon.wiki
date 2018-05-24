@@ -125,3 +125,17 @@ Time(%)      Time   Name
   4.01%  15.951ms   void reg_mult_kn<GPlex<Matriplex::Matriplex<float, int=6, int=6, int=16>>, GPlex<Matriplex::Matriplex<float, int=6, int=6, int=16>>, GPlex<Matriplex::Matriplex<float, int=6, int=6, int=16>>>(float, int=6, int=6, int)
   1.80%  7.1675ms   raw_reg_mult_kn(float const *, float const *, float*, int)
 ```
+
+### May 24, morning
+Discuss and define tasks for the following days
+[wip]
+- Develop one of simple test function calls into a roofline benchmark. 
+    - E.g. define 5-10 points that cover a range of (arithmetic intensity , memory use) values. 
+    - This will be used as reference points in comparisons with actual code performance
+- Re-establish performance of a more realistic setup with GPU.
+    - E.g. track fitting.
+- Bottoms-up estimates of tracking compute needs on GPUs
+    - E.g. Take into account KF math for FLOP counts; simple track and hit data structures for data needs; a few realistic cases of number of hits, seeds, candidates to define the scale. Based on these inputs and some GPU (P100?) compute capabilities as a target, find which scenarios can ideally be close to the roofline.
+- Possible top-down estimates of tracking compute needs on GPUs from known sources
+    - E.g. Use track building or full event compute/performance counts from a working x86 example to project required throughput and FLOPs.
+- ... 
