@@ -71,11 +71,18 @@ Inner functions:
       - all iters       =>   5 mul,   3 add,          1 cos, 1 sin
       - all but last    =>  37 mul,  27 add, 1 div
       - all iters       =>  10 mul,   8 add
-      - overall: Niter(26 + 2 cos) + (Niter-1)(64 + 1 div)
-      -        : Niter(90 + 2 cos + 1 div) - 64 - 1div
+      - overall loop: Niter(26 + 2 cos) + (Niter-1)(64 + 1 div)
+      -             : Niter(90 + 2 cos + 1 div) - 64 - 1div
   + after               =>  90 mul,  28 add, 1 div    1 cos, 1 sin
+  + overal helixAtR...  =>  95 mul, 28 add, 4 div, 2 cos, 2 sin,  Niter(90 + 2 cos + 1 div) - 64 - 1div
+  +                     =>  59, 3 div, 2 cos, 2 sin,  Niter(90 + 2 cos + 1 div)
 - MultHelixProp         => 126 mul, 130 add => 256 ops
 - MultHelixPropTransp   =>  80 mul,  50 add => 130 ops
+
+Overall propagation: 448, 3 div, 2 cos, 2 sin,  Niter(90 + 2 cos + 1 div)
+- 448 + 90*Niter (mul/add)
+- 3 + Niter (div)
+- 4 + 2*Niter (cos)
 
 #### Update
 
@@ -95,4 +102,11 @@ Inner functions
 - subtract_matrix                 =>          21 add
 
 Total update:                        151 mul, 118 add, 3 div
-                                  269 muladd
+                                  269 mul/add, 3 div
+
+
+#### Total 
+
+- 717 + 90*Niter (mul/add)
+- 6 + Niter (div)
+- 4 + 2*Niter (cos)
