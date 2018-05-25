@@ -110,3 +110,15 @@ Total update:                        151 mul, 118 add, 3 div
 - 717 + 90*Niter (mul/add)
 - 6 + Niter (div)
 - 4 + 2*Niter (cos)
+
+
+### Intensity
+
+nhits = 10, niter = 5
+bytes accessed: 584
+op: 1168 mul/add
+
+intensity = 1167 / 584 = 1.998
+
+
+```
