@@ -50,6 +50,11 @@ total accesses = ntracks*(56+9*nhits)
 
 in bytes : ntracks*(224 + 36*nhits)
 
+#### Accessed: Propagation only
+
+2*(6+21) + 2 = 56 = 224 bytes
+
+
 ### Floating point operations
 
 3 separate functions:
@@ -120,5 +125,7 @@ op: 1168 mul/add
 
 intensity = 1167 / 584 = 1.998
 
-
+#### intensity: propagation only no special op.
+niter = 5
+(448 + 90*5) / 224 = 4
 ```
