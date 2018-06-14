@@ -28,6 +28,8 @@
 * QI = 1 int
 * QB = 1 bool
 
+----------------------
+
 ### Data to be accessed:
 
 * GPlexLV par_iP        => 6  floats
@@ -54,6 +56,7 @@ in bytes : ntracks*(224 + 36*nhits)
 
 2*(6+21) + 2 = 56 = 224 bytes
 
+----------------------
 
 ### Floating point operations
 
@@ -116,6 +119,7 @@ Total update:                        151 mul, 118 add, 3 div
 - 6 + Niter (div)
 - 4 + 2*Niter (cos)
 
+----------------------
 
 ### Intensity
 
