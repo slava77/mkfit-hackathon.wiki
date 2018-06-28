@@ -54,8 +54,10 @@ in bytes : ntracks*(224 + 36*nhits)
 
 #### Accessed: Propagation only
 
-2*(6+21) + 2 = 56 = 224 bytes
+2*(6+21) + 2 = 56 floats = 224 bytes
 
+#### Accessed: Update only
+2*(6+21) + 3 + 6 = 63 floats = 252 bytes
 ----------------------
 
 ### Floating point operations
@@ -132,4 +134,7 @@ intensity = 1167 / 584 = 1.998
 #### intensity: propagation only no special op.
 niter = 5
 (448 + 90*5) / 224 = 4
+
+#### intensity: update only no special op.
+272/252 = 1.07
 ```
