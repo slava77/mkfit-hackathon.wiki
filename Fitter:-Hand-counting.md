@@ -15,7 +15,7 @@
 
 * HH = 9   (3x3 matrix)
 * HV = 3   (3 vector)
-* HS = 6   (6x6 sym)
+* HS = 6   (3x3 sym)
 
 * 22 = 4   (2x2 matrix)
 * 2V = 2   (2 vector)
